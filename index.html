@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script>
+        // ==========================================
+        // 1. CONFIGURATION (Edit only this section)
+        // ==========================================
+        const config = {
+            businessName: "QuickDry Mobile Laundry",
+            businessType: "Mobile Laundry Service",
+            tagline: "Professional Wash & Fold — $70 Weekly Pickups",
+            cityArea: "Gold Coast, QLD",
+            address: "Serving Gold Coast & Surrounds",
+            phone: "0400 000 000",
+            whatsapp: "61400000000", // No '+' sign, include country code
+            primaryColor: "#0056b3",
+            secondaryColor: "#f8f9fa",
+            services: [
+                { title: "Wash & Fold", desc: "Premium cleaning, dried and neatly folded." },
+                { title: "Pickup & Delivery", desc: "Contactless door-to-door service included." },
+                { title: "Bedding & Linens", desc: "Expert care for bulky items and sheets." }
+            ]
+        };
+
+        // ==========================================
+        // 2. THE ENGINE (Automated Logic)
+        // ==========================================
+        
+        // Update Page Title & CSS Theme
+        document.title = `${config.businessName} | ${config.cityArea}`;
+        document.documentElement.style.setProperty('--primary-color', config.primaryColor);
+
+        // Generate SEO Schema
+        const schema = {
+            "@context": "https://schema.org",
+            "@type": "LocalBusiness",
+            "name": config.businessName,
+            "image": "", 
+            "telephone": config.phone,
+            "address": {
+                "@type": "PostalAddress",
+                "addressLocality": config.cityArea,
+                "addressCountry": "AU"
+            }
+        };
+        const script = document.createElement('script');
+        script.type = 'application/ld+json';
+        script.text = JSON.stringify(schema);
+        document.head.appendChild(script);
+
+        // Run UI updates once DOM is ready
+        window.addEventListener('DOMContentLoaded', () => {
+            // Update Text content
+            document.querySelectorAll('[data-bind]').forEach(el => {
+                const key = el.getAttribute('data-bind');
+                if (config[key]) el.innerText = config[key];
+            });
+
+            // Update Links
+            document.querySelectorAll('[data-link]').forEach(el => {
+                const key = el.getAttribute('data-link');
+                if (key === 'phone') el.href = `tel:${config.phone}`;
+                if (key === 'whatsapp') el.href = `https://wa.me/${config.whatsapp}`;
+            });
+
+            // Render Services
+            const serviceGrid = document.getElementById('service-grid');
+            config.services.forEach(s => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.innerHTML = `<h3>${s.title}</h3><p>${s.desc}</p>`;
+                serviceGrid.appendChild(card);
+            });
+        });
+    </script>
+
+    <style>
+        :root {
+            --primary-color: #0056b3; /* Default, overridden by JS */
+            --bg-light: #fdfdfd;
+            --text-main: #2d3436;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Inter', sans-serif; color: var(--text-main); line-height: 1.6; background: var(--bg-light); }
+        .container { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+
+        /* HERO */
+        header { padding: 80px 0 60px; text-align: center; background: #fff; border-bottom: 1px solid #eee; }
+        .biz-name { text-transform: uppercase; font-weight: bold; letter-spacing: 2px; color: var(--primary-color); margin-bottom: 10px; display: block; }
+        h1 { font-size: 2.5rem; margin-bottom: 20px; line-height: 1.2; }
+        
+        /* BUTTONS */
+        .cta-group { display: flex; gap: 15px; justify-content: center; margin-top: 30px; }
+        .btn { padding: 15px 30px; border-radius: 8px; text-decoration: none; font-weight: bold; transition: 0.2s; border: none; font-size: 1rem; cursor: pointer; }
+        .btn-main { background: var(--primary-color); color: white; }
+        .btn-wa { background: #25D366; color: white; }
+        .btn:hover { opacity: 0.9; transform: translateY(-2px); }
+
+        /* SERVICES */
+        .section { padding: 80px 0; }
+        h2 { text-align: center; margin-bottom: 40px; font-size: 2rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+        .card { background: white; padding: 30px; border-radius: 12px; border: 1px solid #eee; box-shadow: 0 4px 6px rgba(0,0,0,0.02); }
+        .card h3 { color: var(--primary-color); margin-bottom: 10px; }
+
+        /* CONTACT */
+        .contact-box { background: white; border: 2px solid var(--primary-color); padding: 40px; border-radius: 15px; text-align: center; }
+        .contact-box p { margin-bottom: 5px; }
+        .large-phone { font-size: 2rem; font-weight: bold; display: block; margin: 15px 0; color: var(--primary-color); text-decoration: none; }
+
+        footer { text-align: center; padding: 40px; font-size: 0.8rem; color: #999; }
+
+        @media (max-width: 600px) {
+            .cta-group { flex-direction: column; }
+            h1 { font-size: 1.8rem; }
+            .btn { width: 100%; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <span class="biz-name" data-bind="businessName">Business Name</span>
+            <h1 data-bind="tagline">The ultimate tagline for your business.</h1>
+            <p><strong data-bind="cityArea">City, Australia</strong></p>
+            <div class="cta-group">
+                <a href="#" data-link="phone" class="btn btn-main">📞 Call Now</a>
+                <a href="#" data-link="whatsapp" class="btn btn-wa">💬 WhatsApp Us</a>
+            </div>
+        </div>
+    </header>
+
+    <section class="section">
+        <div class="container">
+            <h2>Our Services</h2>
+            <div id="service-grid" class="grid">
+                </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: #f4f7f6;">
+        <div class="container">
+            <div class="contact-box">
+                <h2>Ready to Book?</h2>
+                <p>We are currently taking new clients in <span data-bind="cityArea">the local area</span>.</p>
+                <a href="#" data-link="phone" class="large-phone" data-bind="phone">0400 000 000</a>
+                <p data-bind="address">Full Address Here</p>
+                <a href="#" data-link="whatsapp" class="btn btn-wa" style="margin-top:20px;">Message us on WhatsApp</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 <span data-bind="businessName">Business Name</span>. All rights reserved.</p>
+            <p>Designed for Local Tradies.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
